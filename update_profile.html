@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Update Profile - ELIDZ Skills Portal{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-user-edit me-2"></i>Update Your Profile</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data">
+                        <div class="row">
+                            <!-- Personal Information -->
+                            <div class="col-md-6">
+                                <h5 class="border-bottom pb-2 mb-3">Personal Information</h5>
+                                
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="first_name" class="form-label">First Name *</label>
+                                            <input type="text" class="form-control" id="first_name" name="first_name" 
+                                                   value="{{ user.profile.first_name if user.profile else '' }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="last_name" class="form-label">Last Name *</label>
+                                            <input type="text" class="form-control" id="last_name" name="last_name" 
+                                                   value="{{ user.profile.last_name if user.profile else '' }}" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="location" class="form-label">Location</label>
+                                    <input type="text" class="form-control" id="location" name="location" 
+                                           value="{{ user.profile.location if user.profile else '' }}" 
+                                           placeholder="e.g., East London, Buffalo City">
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="gender" class="form-label">Gender</label>
+                                            <select class="form-select" id="gender" name="gender">
+                                                <option value="">Select Gender</option>
+                                                <option value="Male" {{ 'selected' if user.profile and user.profile.gender == 'Male' else '' }}>Male</option>
+                                                <option value="Female" {{ 'selected' if user.profile and user.profile.gender == 'Female' else '' }}>Female</option>
+                                                <option value="Other" {{ 'selected' if user.profile and user.profile.gender == 'Other' else '' }}>Other</option>
+                                                <option value="Prefer not to say" {{ 'selected' if user.profile and user.profile.gender == 'Prefer not to say' else '' }}>Prefer not to say</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="age" class="form-label">Age</label>
+                                            <input type="number" class="form-control" id="age" name="age" 
+                                                   value="{{ user.profile.age if user.profile else '' }}" 
+                                                   min="16" max="100">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Professional Information -->
+                            <div class="col-md-6">
+                                <h5 class="border-bottom pb-2 mb-3">Professional Information</h5>
+                                
+                                <div class="mb-3">
+                                    <label for="employment_status" class="form-label">Employment Status</label>
+                                    <select class="form-select" id="employment_status" name="employment_status">
+                                        <option value="">Select Status</option>
+                                        <option value="Employed" {{ 'selected' if user.profile and user.profile.employment_status == 'Employed' else '' }}>Employed</option>
+                                        <option value="Unemployed" {{ 'selected' if user.profile and user.profile.employment_status == 'Unemployed' else '' }}>Unemployed</option>
+                                        <option value="Student" {{ 'selected' if user.profile and user.profile.employment_status == 'Student' else '' }}>Student</option>
+                                        <option value="Self-Employed" {{ 'selected' if user.profile and user.profile.employment_status == 'Self-Employed' else '' }}>Self-Employed</option>
+                                        <option value="Seeking Opportunity" {{ 'selected' if user.profile and user.profile.employment_status == 'Seeking Opportunity' else '' }}>Seeking Opportunity</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="qualifications" class="form-label">Qualifications</label>
+                                    <textarea class="form-control" id="qualifications" name="qualifications" 
+                                              rows="3" placeholder="List your educational qualifications...">{{ user.profile.qualifications if user.profile else '' }}</textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="skills" class="form-label">Skills</label>
+                                    <textarea class="form-control" id="skills" name="skills" 
+                                              rows="3" placeholder="List your skills separated by commas (e.g., Python, Web Development, Data Analysis)...">{{ user.profile.skills if user.profile else '' }}</textarea>
+                                    <div class="form-text">Separate multiple skills with commas</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Uploads -->
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <h5 class="border-bottom pb-2 mb-3">Documents & Media</h5>
+                                
+                                <div class="mb-3">
+                                    <label for="profile_picture" class="form-label">Profile Picture</label>
+                                    <input type="file" class="form-control" id="profile_picture" name="profile_picture" 
+                                           accept="image/*">
+                                    {% if user.profile and user.profile.profile_picture %}
+                                    <div class="form-text">Current: {{ user.profile.profile_picture }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="resume" class="form-label">Resume/CV</label>
+                                    <input type="file" class="form-control" id="resume" name="resume" 
+                                           accept=".pdf,.doc,.docx,.txt">
+                                    {% if user.profile and user.profile.resume_path %}
+                                    <div class="form-text">Current: {{ user.profile.resume_path }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Skills Development Focus -->
+                            <div class="col-md-6">
+                                <h5 class="border-bottom pb-2 mb-3">Skills Development Interests</h5>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Areas of Interest</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="web_dev" name="interests" value="web_development">
+                                        <label class="form-check-label" for="web_dev">Web Development</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="data_science" name="interests" value="data_science">
+                                        <label class="form-check-label" for="data_science">Data Science</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="digital_marketing" name="interests" value="digital_marketing">
+                                        <label class="form-check-label" for="digital_marketing">Digital Marketing</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="business_skills" name="interests" value="business_skills">
+                                        <label class="form-check-label" for="business_skills">Business Skills</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="technical_skills" name="interests" value="technical_skills">
+                                        <label class="form-check-label" for="technical_skills">Technical Skills</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="training_goals" class="form-label">Training Goals</label>
+                                    <textarea class="form-control" id="training_goals" name="training_goals" 
+                                              rows="2" placeholder="What skills would you like to develop?"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <a href="{{ url_for('user_profile') }}" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-2"></i>Back to Profile
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Update Profile
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Completion Tips -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Profile Completion Tips</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Complete all personal information</li>
+                                <li><i class="fas fa-check text-success me-2"></i>List all relevant skills</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Upload your resume</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Specify your employment status</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Add your qualifications</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Select skills development interests</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

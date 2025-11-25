@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+
+{% block title %}Reports - ELIDZ Skills Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Analytics & Reports</h2>
+            <p class="text-muted">Generate professional reports and view system analytics</p>
+        </div>
+        <div>
+            <button class="btn btn-success" onclick="generateComprehensiveReport()">
+                <i class="fas fa-file-alt me-2"></i>Generate Full Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Report Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">User Registrations</h6>
+                            <h3 class="mb-0">45</h3>
+                            <small>This month</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-user-plus fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Active Users</h6>
+                            <h3 class="mb-0">156</h3>
+                            <small>Last 30 days</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-user-check fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-info text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Skills Listed</h6>
+                            <h3 class="mb-0">342</h3>
+                            <small>Unique skills</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-code-branch fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card bg-warning text-dark shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="card-title">Employment Rate</h6>
+                            <h3 class="mb-0">68%</h3>
+                            <small>Of registered users</small>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-briefcase fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Demographics Reports -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>User Distribution by Location</h6>
+                    <button class="btn btn-sm btn-outline-primary" onclick="exportLocationData()">
+                        <i class="fas fa-download me-1"></i>Export
+                    </button>
+                </div>
+                <div class="card-body">
+                    {% if users_by_location %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Location</th>
+                                    <th>Users</th>
+                                    <th>Percentage</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for location, count in users_by_location %}
+                                {% if location %}
+                                <tr>
+                                    <td>{{ location }}</td>
+                                    <td>{{ count }}</td>
+                                    <td>{{ "%.1f"|format((count / users_by_location|sum(attribute='1')) * 100) }}%</td>
+                                    <td>
+                                        <i class="fas fa-arrow-up text-success"></i>
+                                        <small class="text-muted">+5%</small>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center py-3">No location data available</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Employment Statistics -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Employment Status Distribution</h6>
+                    <button class="btn btn-sm btn-outline-primary" onclick="exportEmploymentData()">
+                        <i class="fas fa-download me-1"></i>Export
+                    </button>
+                </div>
+                <div class="card-body">
+                    {% if users_by_employment %}
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Count</th>
+                                    <th>Percentage</th>
+                                    <th>Change</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for status, count in users_by_employment %}
+                                {% if status %}
+                                <tr>
+                                    <td>
+                                        <span class="badge {% if status == 'Employed' %}bg-success
+                                                        {% elif status == 'Unemployed' %}bg-warning
+                                                        {% elif status == 'Student' %}bg-info
+                                                        {% else %}bg-secondary{% endif %}">
+                                            {{ status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ count }}</td>
+                                    <td>{{ "%.1f"|format((count / users_by_employment|sum(attribute='1')) * 100) }}%</td>
+                                    <td>
+                                        {% if status == 'Employed' %}
+                                            <i class="fas fa-arrow-up text-success"></i>
+                                            <small class="text-muted">+8%</small>
+                                        {% elif status == 'Unemployed' %}
+                                            <i class="fas fa-arrow-down text-success"></i>
+                                            <small class="text-muted">-3%</small>
+                                        {% else %}
+                                            <i class="fas fa-minus text-muted"></i>
+                                            <small class="text-muted">0%</small>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center py-3">No employment data available</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-clock me-2"></i>Recent User Activity</h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_logins %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                    <th>Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in recent_logins %}
+                                <tr>
+                                    <td>
+                                        {% if user.profile %}
+                                            {{ user.profile.first_name }} {{ user.profile.last_name }}
+                                        {% else %}
+                                            <em>Profile Incomplete</em>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ user.last_login.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>
+                                        {% if user.profile and user.profile.employment_status %}
+                                            <span class="badge bg-info">{{ user.profile.employment_status }}</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Unknown</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">Active</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center py-3">No recent activity data available</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Report Generator -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-cogs me-2"></i>Custom Report Generator</h6>
+                </div>
+                <div class="card-body">
+                    <form id="customReportForm">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Report Type</label>
+                                <select class="form-select" name="reportType">
+                                    <option value="demographic">Demographic Analysis</option>
+                                    <option value="skills">Skills Inventory</option>
+                                    <option value="employment">Employment Statistics</option>
+                                    <option value="activity">User Activity</option>
+                                    <option value="comprehensive">Comprehensive Report</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Date Range</label>
+                                <select class="form-select" name="dateRange">
+                                    <option value="last_week">Last 7 Days</option>
+                                    <option value="last_month" selected>Last 30 Days</option>
+                                    <option value="last_quarter">Last 90 Days</option>
+                                    <option value="last_year">Last Year</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Export Format</label>
+                                <select class="form-select" name="exportFormat">
+                                    <option value="pdf">PDF Document</option>
+                                    <option value="excel">Excel Spreadsheet</option>
+                                    <option value="csv">CSV File</option>
+                                    <option value="html">HTML Report</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="includeCharts" checked>
+                                    <label class="form-check-label" for="includeCharts">Include Charts & Graphs</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="includeRawData">
+                                    <label class="form-check-label" for="includeRawData">Include Raw Data</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="includeRecommendations" checked>
+                                    <label class="form-check-label" for="includeRecommendations">Include Recommendations</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-magic me-2"></i>Generate Custom Report
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="saveReportTemplate()">
+                                    <i class="fas fa-save me-2"></i>Save as Template
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Reports -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-history me-2"></i>Recently Generated Reports</h6>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Monthly Skills Analysis - January 2024</h6>
+                                <small class="text-muted">Generated on 2024-01-15 | PDF Format</small>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Employment Statistics Q4 2023</h6>
+                                <small class="text-muted">Generated on 2024-01-05 | Excel Format</small>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">User Demographics Report</h6>
+                                <small class="text-muted">Generated on 2023-12-20 | PDF Format</small>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function generateComprehensiveReport() {
+    alert('Generating comprehensive report...\n\nThis would create a detailed PDF report with all system analytics and user statistics.');
+}
+
+function exportLocationData() {
+    alert('Exporting location distribution data...\n\nThis would download a CSV file with user location statistics.');
+}
+
+function exportEmploymentData() {
+    alert('Exporting employment statistics...\n\nThis would download an Excel file with employment status distribution.');
+}
+
+function saveReportTemplate() {
+    const reportName = prompt('Enter a name for this report template:');
+    if (reportName) {
+        alert('Report template "' + reportName + '" saved successfully!\n\nYou can use this template to generate similar reports in the future.');
+    }
+}
+
+// Custom report form submission
+document.getElementById('customReportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const reportType = formData.get('reportType');
+    const dateRange = formData.get('dateRange');
+    const exportFormat = formData.get('exportFormat');
+    
+    alert(`Generating ${reportType} report for ${dateRange} in ${exportFormat} format...\n\nThis would process the data and generate the requested report.`);
+});
+
+// Initialize date pickers for custom range
+document.querySelector('select[name="dateRange"]').addEventListener('change', function() {
+    if (this.value === 'custom') {
+        alert('Custom date range selected. In a real application, this would show date pickers for start and end dates.');
+    }
+});
+</script>
+
+<style>
+.table-sm th, .table-sm td {
+    padding: 0.5rem;
+}
+.list-group-item {
+    border: none;
+    padding: 1rem 0;
+}
+</style>
+{% endblock %}

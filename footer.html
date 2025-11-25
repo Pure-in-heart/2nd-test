@@ -1,0 +1,47 @@
+<!-- Footer -->
+<footer class="bg-dark text-light mt-5 py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>ELIDZ Skills Portal</h5>
+                <p class="mb-2">Empowering through skills development and training opportunities.</p>
+                <div class="social-links">
+                    <a href="#" class="text-light me-2"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-light me-2"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-light me-2"><i class="fab fa-linkedin fa-lg"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h6>Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="{{ url_for('index') }}" class="text-light text-decoration-none">Home</a></li>
+                    {% if current_user.is_authenticated %}
+                        <li><a href="{{ url_for('dashboard') }}" class="text-light text-decoration-none">Dashboard</a></li>
+                        <li><a href="{{ url_for('profile') }}" class="text-light text-decoration-none">Profile</a></li>
+                    {% else %}
+                        <li><a href="{{ url_for('login') }}" class="text-light text-decoration-none">Login</a></li>
+                        <li><a href="{{ url_for('register') }}" class="text-light text-decoration-none">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h6>Contact Info</h6>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-map-marker-alt me-2"></i>East London IDZ, Eastern Cape</li>
+                    <li><i class="fas fa-phone me-2"></i>+27 43 702 8200</li>
+                    <li><i class="fas fa-envelope me-2"></i>skills@elidz.co.za</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="my-3">
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-0">&copy; 2024 East London Industrial Development Zone. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+                <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>

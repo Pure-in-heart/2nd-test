@@ -1,0 +1,637 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Settings - ELIDZ Skills Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0"><i class="fas fa-cog me-2"></i>Settings Menu</h6>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a class="list-group-item list-group-item-action active" href="#account" data-bs-toggle="list">
+                            <i class="fas fa-user-cog me-2"></i>Account Settings
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="#system" data-bs-toggle="list">
+                            <i class="fas fa-server me-2"></i>System Settings
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="#security" data-bs-toggle="list">
+                            <i class="fas fa-shield-alt me-2"></i>Security
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="#notifications" data-bs-toggle="list">
+                            <i class="fas fa-bell me-2"></i>Notifications
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="#backup" data-bs-toggle="list">
+                            <i class="fas fa-database me-2"></i>Backup & Restore
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>System Status</h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <small class="text-muted">Database</small>
+                        <div class="d-flex justify-content-between">
+                            <span>Records: 1,245</span>
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">Storage</small>
+                        <div class="d-flex justify-content-between">
+                            <span>Disk Usage: 45%</span>
+                            <span class="badge bg-warning">Moderate</span>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <small class="text-muted">Last Backup</small>
+                        <div class="d-flex justify-content-between">
+                            <span>2024-01-14</span>
+                            <span class="badge bg-success">Success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h4 class="mb-0"><i class="fas fa-sliders-h me-2"></i>Administrator Settings</h4>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content">
+                        <!-- Account Settings -->
+                        <div class="tab-pane fade show active" id="account">
+                            <h5 class="mb-4">Account Management</h5>
+                            
+                            <!-- Change Email -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-envelope me-2"></i>Change Email Address</h6>
+                                </div>
+                                <div class="card-body">
+                                    <form method="POST" action="{{ url_for('change_email') }}">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Current Email</label>
+                                                    <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="new_email" class="form-label">New Email Address</label>
+                                                    <input type="email" class="form-control" id="new_email" name="new_email" 
+                                                           value="{{ user.email }}" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <label for="password" class="form-label">Confirm Password</label>
+                                                    <input type="password" class="form-control" id="password" name="password" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-2"></i>Update Email
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Change Password -->
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-key me-2"></i>Change Password</h6>
+                                </div>
+                                <div class="card-body">
+                                    <form method="POST" action="{{ url_for('change_password') }}">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="mb-3">
+                                                    <label for="current_password" class="form-label">Current Password</label>
+                                                    <input type="password" class="form-control" id="current_password" name="current_password" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="mb-3">
+                                                    <label for="new_password" class="form-label">New Password</label>
+                                                    <input type="password" class="form-control" id="new_password" name="new_password" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="mb-3">
+                                                    <label for="confirm_new_password" class="form-label">Confirm New Password</label>
+                                                    <input type="password" class="form-control" id="confirm_new_password" name="confirm_new_password" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Password must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters.
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-key me-2"></i>Update Password
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Admin Profile -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-user-tie me-2"></i>Administrator Profile</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Full Name</label>
+                                                <input type="text" class="form-control" value="System Administrator" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Role</label>
+                                                <input type="text" class="form-control" value="Super Administrator" disabled>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Last Login</label>
+                                                <input type="text" class="form-control" 
+                                                       value="{{ user.last_login.strftime('%Y-%m-%d %H:%M') if user.last_login else 'Never' }}" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Account Created</label>
+                                                <input type="text" class="form-control" 
+                                                       value="{{ user.created_at.strftime('%Y-%m-%d') }}" disabled>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Settings -->
+                        <div class="tab-pane fade" id="system">
+                            <h5 class="mb-4">System Configuration</h5>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-wrench me-2"></i>General Settings</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Portal Name</label>
+                                                <input type="text" class="form-control" value="ELIDZ Skills Development Portal">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Timezone</label>
+                                                <select class="form-select">
+                                                    <option selected>Africa/Johannesburg (SAST)</option>
+                                                    <option>UTC</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Default User Role</label>
+                                                <select class="form-select">
+                                                    <option selected>Job Seeker</option>
+                                                    <option>Training Provider</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Registration</label>
+                                                <select class="form-select">
+                                                    <option selected>Open - Anyone can register</option>
+                                                    <option>Approval Required</option>
+                                                    <option>Invitation Only</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save System Settings
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-paint-brush me-2"></i>Appearance & Branding</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Primary Color</label>
+                                                <input type="color" class="form-control form-control-color" value="#2c3e50" title="Choose primary color">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Secondary Color</label>
+                                                <input type="color" class="form-control form-control-color" value="#3498db" title="Choose secondary color">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Portal Logo</label>
+                                        <input type="file" class="form-control" accept="image/*">
+                                        <div class="form-text">Recommended size: 200x60 pixels, PNG format</div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Favicon</label>
+                                        <input type="file" class="form-control" accept="image/x-icon,.ico">
+                                        <div class="form-text">Recommended size: 32x32 pixels, ICO format</div>
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save Appearance Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Settings -->
+                        <div class="tab-pane fade" id="security">
+                            <h5 class="mb-4">Security Configuration</h5>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-lock me-2"></i>Password Policy</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="strongPasswords" checked>
+                                                <label class="form-check-label" for="strongPasswords">Require Strong Passwords</label>
+                                            </div>
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="passwordExpiry">
+                                                <label class="form-check-label" for="passwordExpiry">Enable Password Expiry (90 days)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="preventReuse" checked>
+                                                <label class="form-check-label" for="preventReuse">Prevent Password Reuse</label>
+                                            </div>
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="failedLockout" checked>
+                                                <label class="form-check-label" for="failedLockout">Account Lockout after 5 failed attempts</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Update Password Policy
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Session Management</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Session Timeout</label>
+                                                <select class="form-select">
+                                                    <option>15 minutes</option>
+                                                    <option>30 minutes</option>
+                                                    <option selected>1 hour</option>
+                                                    <option>2 hours</option>
+                                                    <option>4 hours</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Max Concurrent Sessions</label>
+                                                <select class="form-select">
+                                                    <option selected>1 session per user</option>
+                                                    <option>2 sessions per user</option>
+                                                    <option>3 sessions per user</option>
+                                                    <option>Unlimited</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Update Session Settings
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-history me-2"></i>Security Log</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date & Time</th>
+                                                    <th>Event</th>
+                                                    <th>User</th>
+                                                    <th>IP Address</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>2024-01-15 14:30</td>
+                                                    <td>Login Success</td>
+                                                    <td>admin@elidz.co.za</td>
+                                                    <td>192.168.1.100</td>
+                                                    <td><span class="badge bg-success">Success</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024-01-15 10:15</td>
+                                                    <td>Password Change</td>
+                                                    <td>admin@elidz.co.za</td>
+                                                    <td>192.168.1.100</td>
+                                                    <td><span class="badge bg-info">Changed</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024-01-14 16:45</td>
+                                                    <td>Failed Login</td>
+                                                    <td>unknown@example.com</td>
+                                                    <td>102.134.123.45</td>
+                                                    <td><span class="badge bg-danger">Failed</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <button class="btn btn-outline-primary">
+                                        <i class="fas fa-download me-2"></i>Export Security Log
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div class="tab-pane fade" id="notifications">
+                            <h5 class="mb-4">Notification Settings</h5>
+                            
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-bell me-2"></i>Email Notifications</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="newUserReg" checked>
+                                                <label class="form-check-label" for="newUserReg">New User Registrations</label>
+                                            </div>
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="systemAlerts" checked>
+                                                <label class="form-check-label" for="systemAlerts">System Alerts</label>
+                                            </div>
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="securityAlerts" checked>
+                                                <label class="form-check-label" for="securityAlerts">Security Alerts</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="weeklyReports">
+                                                <label class="form-check-label" for="weeklyReports">Weekly Reports</label>
+                                            </div>
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="monthlyStats" checked>
+                                                <label class="form-check-label" for="monthlyStats">Monthly Statistics</label>
+                                            </div>
+                                            <div class="form-check form-switch mb-3">
+                                                <input class="form-check-input" type="checkbox" id="backupNotifications" checked>
+                                                <label class="form-check-label" for="backupNotifications">Backup Notifications</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Notification Email</label>
+                                        <input type="email" class="form-control" value="admin@elidz.co.za">
+                                        <div class="form-text">Where to send system notifications</div>
+                                    </div>
+                                    <button class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Update Notification Settings
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Backup & Restore -->
+                        <div class="tab-pane fade" id="backup">
+                            <h5 class="mb-4">Backup & Restore</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card mb-4">
+                                        <div class="card-header">
+                                            <h6 class="mb-0"><i class="fas fa-download me-2"></i>Backup Database</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <p class="card-text">Create a backup of the entire system database.</p>
+                                            <div class="mb-3">
+                                                <label class="form-label">Backup Type</label>
+                                                <select class="form-select">
+                                                    <option selected>Full Backup</option>
+                                                    <option>User Data Only</option>
+                                                    <option>System Data Only</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Include</label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="includeUsers" checked>
+                                                    <label class="form-check-label" for="includeUsers">User Accounts</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="includeProfiles" checked>
+                                                    <label class="form-check-label" for="includeProfiles">User Profiles</label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="includeFiles">
+                                                    <label class="form-check-label" for="includeFiles">Uploaded Files</label>
+                                                </div>
+                                            </div>
+                                            <button class="btn btn-success w-100" onclick="createBackup()">
+                                                <i class="fas fa-database me-2"></i>Create Backup Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h6 class="mb-0"><i class="fas fa-upload me-2"></i>Restore Database</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <p class="card-text">Restore system from a previous backup.</p>
+                                            <div class="alert alert-warning">
+                                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                                <strong>Warning:</strong> This will overwrite all current data.
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Select Backup File</label>
+                                                <input type="file" class="form-control" accept=".sql,.backup,.zip">
+                                            </div>
+                                            <button class="btn btn-warning w-100" onclick="restoreBackup()">
+                                                <i class="fas fa-history me-2"></i>Restore from Backup
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Backup History -->
+                            <div class="card mt-4">
+                                <div class="card-header">
+                                    <h6 class="mb-0"><i class="fas fa-history me-2"></i>Recent Backups</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Type</th>
+                                                    <th>Size</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>2024-01-14 02:00</td>
+                                                    <td>Automated</td>
+                                                    <td>45.2 MB</td>
+                                                    <td><span class="badge bg-success">Success</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2024-01-07 02:00</td>
+                                                    <td>Automated</td>
+                                                    <td>42.1 MB</td>
+                                                    <td><span class="badge bg-success">Success</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2023-12-31 02:00</td>
+                                                    <td>Automated</td>
+                                                    <td>38.5 MB</td>
+                                                    <td><span class="badge bg-success">Success</span></td>
+                                                    <td>
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-download"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function createBackup() {
+    alert('Creating database backup...\n\nThis would generate a backup file and make it available for download.');
+}
+
+function restoreBackup() {
+    if (confirm('Are you sure you want to restore from backup? This will overwrite all current data.')) {
+        alert('Restoring from backup...\n\nThis would restore the system from the selected backup file.');
+    }
+}
+
+// Initialize tab functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const triggerTabList = [].slice.call(document.querySelectorAll('a[data-bs-toggle="list"]'));
+    triggerTabList.forEach(function (triggerEl) {
+        const tabTrigger = new bootstrap.Tab(triggerEl);
+        triggerEl.addEventListener('click', function (event) {
+            event.preventDefault();
+            tabTrigger.show();
+        });
+    });
+});
+
+// Form validation for password confirmation
+document.addEventListener('DOMContentLoaded', function() {
+    const newPassword = document.getElementById('new_password');
+    const confirmPassword = document.getElementById('confirm_new_password');
+    
+    function validatePassword() {
+        if (newPassword.value !== confirmPassword.value) {
+            confirmPassword.setCustomValidity('Passwords do not match');
+        } else {
+            confirmPassword.setCustomValidity('');
+        }
+    }
+    
+    newPassword.addEventListener('change', validatePassword);
+    confirmPassword.addEventListener('keyup', validatePassword);
+});
+</script>
+
+<style>
+.list-group-item.active {
+    background-color: #2c3e50;
+    border-color: #2c3e50;
+}
+
+.form-control-color {
+    height: calc(2.25rem + 2px);
+    padding: 0.375rem;
+}
+</style>
+{% endblock %}
